@@ -42,6 +42,13 @@ build -a RISCV64 -t GCC5 -b RELEASE -p Platform/Sophgo/SG2042Pkg/SRA1-20/SRA1-20
 
 产物为 `Build/SRA1-20/RELEASE_GCC5/FV/SRA1-20.fd`。
 使用 `-b DEBUG` 编译调试版本，添加 `-D ACPI_ENABLE` 启用 SG2042 ACPI。
+SRA1-20 的 RELEASE 默认使用 GCC `-O0`。全局 `-O2` 上板出现启动盘无法识别，
+只保留 `-D GCC_OPTIMIZATION_LEVEL=2` 用于复现。可添加 `-D GCC_LZMA_O2=TRUE`
+单独测试 SEC 解压库的优化。产物和上板步骤见 [GCC 优化测试记录](docs/sra1-20-gcc-optimization-test.md)。
+保留的 NVMe 定向 v4 配置使用 `-D SRA1_FAST_BOOT=TRUE -D SRA1_NVME_BOOT_PATH=TRUE`，
+保持 ACPI 时再加 `-D ACPI_ENABLE`。该配置的 BDS 默认值为 1 秒、实际单次等待 400 毫秒。
+实测 v4 另复用了 SEC、DXE Core 的局部 `-O2` 镜像；普通源码构建默认仍为 `-O0`。
+两个分支的发布配置、BMC 版本号和五次测试结果见 [发布记录](docs/sra1-20-release.md)。
 SG2042-EVB、MilkV-Pioneer 的平台配置也位于 `Platform/Sophgo/SG2042Pkg/`；
 SG2044 使用 `Platform/Sophgo/SG2044Pkg/SG2044.dsc`，默认启用 ACPI。
 

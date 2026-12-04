@@ -1,0 +1,6 @@
+diff --git a/Drivers/Emulator/ObjectAlloc.c b/Drivers/Emulator/ObjectAlloc.c
+index c1840ef..ee50f81 100644
+--- a/Drivers/Emulator/ObjectAlloc.c
++++ b/Drivers/Emulator/ObjectAlloc.c
+@@ -57,0 +58 @@ ObjectAllocCreate (
++  Status = EFI_SUCCESS;
