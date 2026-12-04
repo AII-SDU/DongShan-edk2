@@ -4,12 +4,14 @@
 采用 Sophgo 于 2023-11-02 的 SG2042 配套版本
 [`1e7b720`](https://github.com/sophgo/sophgo-edk2/commit/1e7b720306509b1c5e5d1d207277ffb692153ce6)，
 已验证 Pisces 双路服务器配置的 RELEASE 固件编译。
-当前迁移完成的最新版本保存在 `edk2-stable202610` 分支。
+新版优化工作位于 `edk2-stable202611` 分支。当前旧版已修复 SRA1-20 NVMe 启动，
+BDS 默认等待为 10 秒，保持 DTB 引导；BMC 包版本为 `202308-264`。
+两版配置、包校验值及五次冷启动结果见 [交付记录](docs/sra1-20-release.md)。
 
 | 子仓库 | 固定提交 |
 | --- | --- |
-| edk2 | `0355e559c6c4a7d3602120045d74e3a1e792fec6` |
-| edk2-platforms | `654e02779068c0a7d272af6f2dc31d22174067cf` |
+| edk2 | `1fc35139988bb7df00db1d8e55d5ec869390bbca` |
+| edk2-platforms | `6ad6cf25825aa2245f355ae0b7939a542fe181f0` |
 | edk2-non-osi | `bbc2432146957b9095824e02e95021b4811343f9` |
 
 ## 获取源码
@@ -45,7 +47,7 @@ source edk2/edksetup.sh BaseTools
 make -C edk2/BaseTools -j8
 build -a RISCV64 -t GCC5 -b RELEASE \
   -p Platform/Sophgo/SG2042_EVB_Board/SG2042.dsc \
-  --pcd gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoPcieEnableMask=0x4
+  -D SG2042_SRA1_20=TRUE
 ```
 
 产物为 `Build/SG2042_EVB/RELEASE_GCC5/FV/SG2042.fd`。
