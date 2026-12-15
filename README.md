@@ -1,17 +1,16 @@
 # DongShan-edk2
 
-`edk2-stable202611` 分支迁移自 [Sophgo 配套源码](https://github.com/sophgo/sophgo-edk2/tree/c61f6d985148b96a40fc0708d8f97a33f6d4785c)
+`edk2-stable20261101` 分支迁移自 [Sophgo 配套源码](https://github.com/sophgo/sophgo-edk2/tree/c61f6d985148b96a40fc0708d8f97a33f6d4785c)
 （`devel-sg2042` 主仓库版本 `c61f6d9`），包含 SG2042 v1.5.1 平台固件，
 并保留配套源码中的 SG2044 平台支持。该名称是 DongShan 的迁移分支名。
 `edk2`、`edk2-platforms`、`edk2-non-osi` 通过 Git 子模块固定到配套版本；
 `external-modules` 包含跨架构 UEFI 模拟功能所需的依赖。
 SG2042 已默认编入模拟器，通过固件设置中的运行时开关控制。
-来源版本、迁移范围和发布顺序见 [迁移记录](docs/sophgo-migration.md)。
 
 ## 获取源码
 
 ```sh
-git clone --branch edk2-stable202611 --recurse-submodules https://github.com/AII-SDU/DongShan-edk2.git
+git clone --branch edk2-stable20261101 --recurse-submodules https://github.com/AII-SDU/DongShan-edk2.git
 cd DongShan-edk2
 ```
 
@@ -64,6 +63,3 @@ build_rv_firmware_bin
 产物位于 `Build/SRA1-20/firmware/`。该入口还支持 `SG2042-EVB`、
 `MilkV-Pioneer`。`build_rv_firmware_image` 可进一步生成 `firmware.img`，
 需要 `parted`、`kpartx`、`dosfstools` 及 sudo 权限。
-
-首次发布时，先将三个核心子仓库的 `edk2-stable202611` 分支推送至各自的
-`AII-SDU` 远端，再推送主仓库，确保递归克隆可以下载固定的子模块版本。
