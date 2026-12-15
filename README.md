@@ -6,7 +6,6 @@
 已验证 Pisces 双路服务器配置的 RELEASE 固件编译。
 新版优化工作位于 `edk2-stable202611` 分支。当前旧版已修复 SRA1-20 NVMe 启动，
 BDS 默认等待为 10 秒，保持 DTB 引导；BMC 包版本为 `202308-264`。
-两版配置、包校验值及五次冷启动结果见 [交付记录](docs/sra1-20-release.md)。
 
 | 子仓库 | 固定提交 |
 | --- | --- |
@@ -52,6 +51,3 @@ build -a RISCV64 -t GCC5 -b RELEASE \
 
 产物为 `Build/SG2042_EVB/RELEASE_GCC5/FV/SG2042.fd`。
 本分支没有 `SRA1-20` 平台目录，不需要额外的 `external-modules`。
-
-首次发布时，先推送三个核心子仓库的 `edk2-stable202308-264` 分支，
-再推送主仓库的同名分支，以便下载完整的历史源码组合。
