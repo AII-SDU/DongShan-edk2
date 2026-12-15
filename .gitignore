@@ -8,7 +8,6 @@ __pycache__/
 /docs/sophgo-migration.md
 /docs/boot-time-comparison.md
 /docs/sra1-20-*.md
-/tools/sra1-20-boot-profile/
-/tools/sra1-20-boot-suite/
-/tools/pack/set-bmc-version.py
-/tools/pack/compat/MultiArchUefiPkg-object-alloc-status.patch
+/keys/
+/release-note/
+/tools/

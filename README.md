@@ -49,23 +49,3 @@ SRA1-20 的 RELEASE 默认使用 GCC `-O0`。全局 `-O2` 上板出现启动盘�
 实测 v4 另复用了 SEC、DXE Core 的局部 `-O2` 镜像；普通源码构建默认仍为 `-O0`。
 SG2042-EVB、MilkV-Pioneer 的平台配置也位于 `Platform/Sophgo/SG2042Pkg/`；
 SG2044 使用 `Platform/Sophgo/SG2044Pkg/SG2044.dsc`，默认启用 ACPI。
-
-## SG2042 固件打包
-
-`tools/` 保留 Sophgo 的独立构建、打包及签名工具；`keys/` 保留其公开的
-默认示例密钥，`release-note/` 保留 SG2042 发布记录。
-
-以下命令编译带 ACPI 的 SRA1-20 RELEASE 固件，并打包 `firmware.bin`：
-
-```sh
-export PLAT=SRA1-20
-export RISCV64_ELF_CROSS_COMPILE=riscv64-unknown-elf-
-source tools/envsetup.sh
-set -eo pipefail
-build_rv_edk2
-build_rv_firmware_bin
-```
-
-产物位于 `Build/SRA1-20/firmware/`。该入口还支持 `SG2042-EVB`、
-`MilkV-Pioneer`。`build_rv_firmware_image` 可进一步生成 `firmware.img`，
-需要 `parted`、`kpartx`、`dosfstools` 及 sudo 权限。
